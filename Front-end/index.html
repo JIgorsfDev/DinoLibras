@@ -13,8 +13,11 @@ ELEMENTOS HTML NECESSÁRIOS:
     <meta charset="UTF-8" />
     <title>Teste de Câmera - DinoLibras</title>
     <link rel="stylesheet" href="index.css" />
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
   </head>
   <body>
+    <div id="game-container"></div>
+
     <video autoplay playsinline></video>
 
     <button onclick="iniciarCamera()">Ligar câmera</button>
@@ -25,5 +28,6 @@ ELEMENTOS HTML NECESSÁRIOS:
     </div>
 
     <script src="./js/camera.js"></script>
+    <script src="../Back-end/src/game.js"></script>
   </body>
 </html>
