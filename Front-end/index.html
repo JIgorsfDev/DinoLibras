@@ -1,27 +1,29 @@
-
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DinoLibras</title>
-    <link rel="stylesheet" href="index.css" />
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
-  </head>
 
-  <body>
-    <div id="game-container"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DinoLibras</title>
+  <link rel="stylesheet" href="index.css" />
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+</head>
 
-    <button onclick="iniciarCamera()">Ligar câmera</button>
-    <button onclick="desligarCamera()">Desligar câmera</button>
+<body>
+  <div id="game-container"></div>
 
-    <div id="camera-container" style="display: none">
-      <video id="camera" autoplay playsinline></video>
-      <canvas id="hand-canvas"></canvas>
-    </div>
+  <button onclick="iniciarCamera()">Ligar câmera</button>
+  <button onclick="desligarCamera()">Desligar câmera</button>
 
-    <script src="./js/camera.js"></script>
-    <script src="../Back-end/src/game.js"></script>
-    <script type="module" src="./js/handDetection.js"></script>
-  </body>
+  <div id="camera-container" style="display: none">
+    <video id="camera" autoplay playsinline></video>
+    <canvas id="hand-canvas"></canvas>
+  </div>
+
+  <script src="./js/camera.js"></script>
+  <script src="../Back-end/src/game.js"></script>
+  <script src="./index.js"></script>
+  <script type="module" src="./js/handDetection.js"></script>
+</body>
+
 </html>
