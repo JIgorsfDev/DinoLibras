@@ -210,7 +210,8 @@ const COOLDOWN_MS = {
     PAUSAR: 1000,
     CONTINUAR: 1000,
     INICIAR: 1000,
-    REINICIAR: 1000
+    REINICIAR: 1000,
+    ACABAR: 1000
 };
 
 const TIMEOUT_ABAIXAR_MS = 400;
@@ -233,6 +234,8 @@ const MAPA_COMANDOS = {
     'INICIAR': 'INICIAR',
     'START': 'INICIAR',
     'JOGAR': 'INICIAR',
+    'COMECAR': 'INICIAR',
+    'COMEÇAR': 'INICIAR',
 
     'PAUSAR': 'PAUSAR',
     'PAUSE': 'PAUSAR',
@@ -242,7 +245,12 @@ const MAPA_COMANDOS = {
     'RETOMAR': 'CONTINUAR',
 
     'REINICIAR': 'REINICIAR',
-    'RESTART': 'REINICIAR'
+    'RESTART': 'REINICIAR',
+
+    // Adicionado pela Pessoa 5: comando ACABAR (encerra a partida e mostra a pontuação)
+    'ACABAR': 'ACABAR',
+    'ENCERRAR': 'ACABAR',
+    'TERMINAR': 'ACABAR'
 };
 
 function podeExecutar(comando) {
@@ -315,6 +323,16 @@ function processarComandoLibras(acaoBruta, confianca = 1) {
         case 'REINICIAR':
             if (estadoAtual === ESTADOS.GAME_OVER || estadoAtual === ESTADOS.PAUSADO) {
                 reiniciarJogo();
+            } else if (estadoAtual === ESTADOS.INICIO) {
+                // Adicionado pela Pessoa 5: RECOMEÇAR na tela inicial começa o jogo
+                iniciarJogo();
+            }
+            break;
+
+        case 'ACABAR':
+            if (estadoAtual === ESTADOS.JOGANDO || estadoAtual === ESTADOS.PAUSADO) {
+                perdeu = true;
+                mudarEstado(ESTADOS.GAME_OVER);
             }
             break;
     }
