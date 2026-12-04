@@ -18,36 +18,27 @@
 
 <body>
     <main>
-
         <section id="menu" class="tela">
-
             <div class="painel-tela">
-
                 <div class="menu-container">
-
                     <div class="titulo-menu">
-
                         <h1 class="titulo-animado">
                             <span>D</span><span>I</span><span>N</span>
                             <span>O</span><span> </span>
                             <span>L</span><span>I</span><span>B</span>
                             <span>R</span><span>A</span><span>S</span>
                         </h1>
-
                     </div>
 
                     <img src="assets/pad.png" id="calango-menu" alt="Calanguinho">
 
                     <div class="caixa-dialogo">
                         <h2>Olá, aventureiro!</h2>
-
                         <p>Faça o sinal de COMEÇAR para iniciar sua aventura!</p>
-
                         <span>Verifique se a câmera está autorizada para uso.</span>
                     </div>
 
                     <div class="botoes-menu">
-
                         <button class="botao-jogar" onclick="iniciarInterface()">
                             ▶ JOGAR
                         </button>
@@ -55,24 +46,16 @@
                         <button class="botao-tutorial" onclick="abrirTutorial()">
                             COMO JOGAR?
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
         <section id="tutorial" class="tela escondido">
-
             <div class="painel-tela">
-
                 <div class="tutorial-container">
-
                     <div class="tutorial-cabecalho">
                         <h1>COMO JOGAR?</h1>
-
                         <p>
                             Aprenda os sinais em Libras para controlar
                             nosso calanguinho durante a aventura!
@@ -80,20 +63,17 @@
                     </div>
 
                     <div class="tutorial-cartao">
-
                         <div class="tutorial-titulo">
                             <span id="numero-comando">01 / 06</span>
                             <h2 id="nome-comando">COMEÇAR</h2>
                         </div>
 
                         <div class="tutorial-videos">
-
                             <div class="video-container">
                                 <div class="video-placeholder">
                                     <span>▶</span>
                                     <p>Vídeo da ação do calango</p>
                                 </div>
-
                                 <h3>AÇÃO NO JOGO</h3>
                             </div>
 
@@ -102,10 +82,8 @@
                                     <span>✋</span>
                                     <p>Vídeo do sinal em Libras</p>
                                 </div>
-
                                 <h3>SINAL EM LIBRAS</h3>
                             </div>
-
                         </div>
 
                         <div class="tutorial-descricao">
@@ -115,7 +93,6 @@
                         </div>
 
                         <div class="tutorial-navegacao">
-
                             <button id="botao-anterior" onclick="anteriorTutorial()">
                                 ← ANTERIOR
                             </button>
@@ -123,64 +100,84 @@
                             <button id="botao-proximo" onclick="proximoTutorial()">
                                 PRÓXIMO →
                             </button>
-
                         </div>
-
                     </div>
 
                     <div class="tutorial-progresso">
-
                         <div class="progresso-pontos">
-
                             <button class="ponto ativo" onclick="irParaEtapa(0)" aria-label="Comando 1"></button>
                             <button class="ponto" onclick="irParaEtapa(1)" aria-label="Comando 2"></button>
                             <button class="ponto" onclick="irParaEtapa(2)" aria-label="Comando 3"></button>
                             <button class="ponto" onclick="irParaEtapa(3)" aria-label="Comando 4"></button>
                             <button class="ponto" onclick="irParaEtapa(4)" aria-label="Comando 5"></button>
                             <button class="ponto" onclick="irParaEtapa(5)" aria-label="Comando 6"></button>
-
                         </div>
-
                     </div>
 
                     <button class="botao-voltar" onclick="voltarMenu()">
                         VOLTAR AO MENU
                     </button>
-
                 </div>
-
             </div>
-
         </section>
 
         <section id="jogo" class="tela escondido">
-
             <div class="painel-tela painel-jogo">
-
                 <div id="game-container"></div>
 
+                <button id="botao-opcoes-camera" onclick="abrirOpcoesCamera()">
+                    OPÇÕES DA CÂMERA
+                </button>
             </div>
-
         </section>
-
     </main>
 
-    <div class="controles-camera">
-        <button onclick="iniciarCamera()">Ligar câmera</button>
-        <button onclick="desligarCamera()">Desligar câmera</button>
+    <div id="modal-camera" class="modal-camera escondido">
+        <div class="conteudo-modal-camera">
+            <h2>CONFIGURAÇÃO DA CÂMERA</h2>
+
+            <p>
+                Para jogar Dino Libras, é necessário permitir o acesso à câmera.
+            </p>
+
+            <div id="status-camera" class="status-camera">
+                Câmera desligada
+            </div>
+
+            <p id="mensagem-camera" class="mensagem-camera">
+                Ligue a câmera para continuar.
+            </p>
+
+            <div class="botoes-camera">
+                <button id="botao-ligar-camera" onclick="iniciarCameraPeloModal()">
+                    LIGAR CÂMERA
+                </button>
+
+                <button id="botao-desligar-camera" onclick="desligarCamera()">
+                    DESLIGAR
+                </button>
+            </div>
+
+            <div class="botoes-modal-camera">
+                <button id="botao-continuar-camera" onclick="continuarComCamera()" disabled>
+                    CONTINUAR
+                </button>
+
+                <button id="botao-fechar-camera" onclick="fecharOpcoesCamera()">
+                    VOLTAR
+                </button>
+            </div>
+        </div>
     </div>
 
-    <div id="camera-container" style="display: none">
+    <div id="camera-container">
         <video id="camera" autoplay playsinline></video>
         <canvas id="hand-canvas"></canvas>
     </div>
 
     <script src="./js/camera.js"></script>
     <script src="../Back-end/src/game.js"></script>
-    <script src="./js/reconhecimentoSinais.js"></script>
     <script src="./interface.js"></script>
-    <script type="module" src="./js/handDetection.js"></script>
-
+    <script src="./js/handDetection.js"></script>
 </body>
 </html>
-
