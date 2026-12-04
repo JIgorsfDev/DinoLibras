@@ -1,0 +1,654 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: "Pixelify Sans", sans-serif;
+    background-color: #26372D;
+}
+
+.tela {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background-color: #26372D;
+}
+
+.escondido {
+    display: none !important;
+}
+
+.painel-tela {
+    width: 96vw;
+    height: 92vh;
+    min-height: 450px;
+    background-image: url("assets/Cenário.png");
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #456347;
+    border-radius: 15px;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+#menu {
+    padding: 20px;
+}
+
+.menu-container {
+    width: 100%;
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.titulo-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.subtitulo {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #26372D;
+}
+
+.titulo-animado {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(48px, 8vw, 78px);
+    color: #26372D;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.titulo-animado span {
+    display: inline-block;
+    animation: letrasDescendo 0.7s ease-out both;
+}
+
+.titulo-animado span:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.titulo-animado span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.titulo-animado span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.titulo-animado span:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.titulo-animado span:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.titulo-animado span:nth-child(7) {
+    animation-delay: 0.6s;
+}
+
+.titulo-animado span:nth-child(8) {
+    animation-delay: 0.7s;
+}
+
+.titulo-animado span:nth-child(9) {
+    animation-delay: 0.8s;
+}
+
+.titulo-animado span:nth-child(10) {
+    animation-delay: 0.9s;
+}
+
+.titulo-animado span:nth-child(11) {
+    animation-delay: 1s;
+}
+
+@keyframes letrasDescendo {
+    0% {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#calango-menu {
+    width: 190px;
+    height: auto;
+    animation: flutuar 2.5s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.caixa-dialogo {
+    width: 100%;
+    max-width: 550px;
+    padding: 24px;
+    background-color: #26372D;
+    border: 3px solid #456347;
+    border-radius: 15px;
+    color: #F5E9D1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 6px 0 rgba(38, 55, 45, 0.2);
+}
+
+.caixa-dialogo h2 {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 30px;
+    color: #E8D7B5;
+}
+
+.caixa-dialogo p {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.caixa-dialogo span {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 13px;
+    color: #C4D3BD;
+}
+
+.botoes-menu {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.botoes-menu button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.botao-jogar {
+    background-color: #D98A35;
+    color: #FFFFFF;
+    box-shadow: 0 5px 0 #A96024;
+}
+
+.botao-tutorial {
+    background-color: #456347;
+    color: #FFFFFF;
+    box-shadow: 0 5px 0 #26372D;
+}
+
+.botoes-menu button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-3px);
+}
+
+.botoes-menu button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.rodape-menu {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #26372D;
+}
+
+#tutorial {
+    padding: 20px;
+}
+
+#tutorial .painel-tela {
+    align-items: flex-start;
+}
+
+.tutorial-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 0;
+}
+
+.tutorial-cabecalho {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #26372D;
+}
+
+.tutorial-cabecalho h1 {
+    font-size: clamp(35px, 5vw, 48px);
+}
+
+.tutorial-cabecalho p {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.tutorial-cartao {
+    width: 100%;
+    padding: 25px;
+    background-color: #26372D;
+    border: 4px solid #456347;
+    border-radius: 18px;
+    color: #F5E9D1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 7px 0 rgba(38, 55, 45, 0.25);
+}
+
+.tutorial-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid #456347;
+    padding-bottom: 12px;
+}
+
+.tutorial-titulo h2 {
+    font-size: 36px;
+    color: #E8D7B5;
+}
+
+#numero-comando {
+    font-size: 18px;
+    color: #C4D3BD;
+}
+
+.tutorial-videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.video-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.video-placeholder {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    background-color: #E8D7B5;
+    border: 3px solid #456347;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #26372D;
+}
+
+.video-placeholder span {
+    font-size: 45px;
+}
+
+.video-placeholder p {
+    font-size: 17px;
+}
+
+.video-container h3 {
+    font-size: 18px;
+    color: #E8D7B5;
+}
+
+.tutorial-descricao {
+    padding: 18px;
+    background-color: #456347;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.tutorial-navegacao {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tutorial-navegacao button,
+.botao-voltar {
+    padding: 15px 22px;
+    border: none;
+    border-radius: 9px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+#botao-anterior {
+    background-color: #456347;
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #26372D;
+}
+
+#botao-proximo {
+    background-color: #D98A35;
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #A96024;
+}
+
+.tutorial-navegacao button:hover,
+.botao-voltar:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.tutorial-navegacao button:active,
+.botao-voltar:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.tutorial-progresso {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.progresso-pontos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.ponto {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #26372D;
+    border-radius: 50%;
+    background-color: #E8D7B5;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.ponto.ativo {
+    background-color: #D98A35;
+    transform: scale(1.3);
+}
+
+.ponto:hover {
+    filter: brightness(1.1);
+}
+
+.botao-voltar {
+    background-color: #26372D;
+    color: #F5E9D1;
+    box-shadow: 0 4px 0 #456347;
+}
+
+#jogo {
+    padding: 20px;
+}
+
+.painel-jogo {
+    align-items: center;
+    justify-content: center;
+}
+
+#game-container {
+    width: 800px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.controles-camera {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 9998;
+    display: flex;
+    gap: 8px;
+}
+
+.controles-camera button {
+    padding: 8px 12px;
+    border: 2px solid #456347;
+    border-radius: 8px;
+    background-color: #26372D;
+    color: #F5E9D1;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.controles-camera button:hover {
+    filter: brightness(1.2);
+}
+
+#camera-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 180px;
+    min-width: 150px;
+    min-height: 100px;
+    resize: both;
+    overflow: hidden;
+    background: black;
+    border: 2px solid #4CAF50;
+    border-radius: 10px;
+    z-index: 9999;
+    display: none;
+}
+
+#camera {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#hand-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+@media (max-width: 600px) {
+    .tela {
+        padding: 10px;
+    }
+
+    .painel-tela {
+        width: 98vw;
+        height: 90vh;
+        min-height: 0;
+        padding: 12px;
+        border-width: 3px;
+    }
+
+    #menu {
+        padding: 10px;
+    }
+
+    .menu-container {
+        gap: 12px;
+    }
+
+    .titulo-animado {
+        font-size: clamp(32px, 9vw, 45px);
+    }
+
+    #calango-menu {
+        width: 115px;
+    }
+
+    .caixa-dialogo {
+        padding: 14px;
+    }
+
+    .caixa-dialogo h2 {
+        font-size: 21px;
+    }
+
+    .caixa-dialogo p {
+        font-size: 12px;
+    }
+
+    .botoes-menu button {
+        padding: 11px;
+        font-size: 17px;
+    }
+
+    #tutorial {
+        padding: 10px;
+    }
+
+    .tutorial-container {
+        gap: 10px;
+    }
+
+    .tutorial-cabecalho h1 {
+        font-size: 27px;
+    }
+
+    .tutorial-cabecalho p {
+        font-size: 12px;
+    }
+
+    .tutorial-cartao {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .tutorial-titulo h2 {
+        font-size: 23px;
+    }
+
+    .tutorial-videos {
+        gap: 10px;
+    }
+
+    .video-placeholder span {
+        font-size: 30px;
+    }
+
+    .video-placeholder p {
+        font-size: 11px;
+    }
+
+    .video-container h3 {
+        font-size: 12px;
+    }
+
+    .tutorial-descricao {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .tutorial-navegacao button,
+    .botao-voltar {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .progresso-pontos {
+        gap: 12px;
+    }
+
+    .ponto {
+        width: 13px;
+        height: 13px;
+    }
+
+    #jogo {
+        padding: 10px;
+    }
+
+    #game-container {
+        width: 100%;
+    }
+
+    .controles-camera {
+        bottom: 6px;
+        left: 6px;
+        gap: 5px;
+    }
+
+    .controles-camera button {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    #camera-container {
+        top: 10px;
+        width: 200px;
+        height: 145px;
+    }
+}
