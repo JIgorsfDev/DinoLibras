@@ -442,6 +442,7 @@ body {
 }
 
 .painel-jogo {
+    position: relative;
     align-items: center;
     justify-content: center;
 }
@@ -460,17 +461,11 @@ body {
     height: auto;
 }
 
-.controles-camera {
-    position: fixed;
-    bottom: 12px;
-    left: 12px;
-    z-index: 9998;
-    display: flex;
-    gap: 8px;
-}
-
-.controles-camera button {
-    padding: 8px 12px;
+#botao-opcoes-camera {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    padding: 10px 14px;
     border: 2px solid #456347;
     border-radius: 8px;
     background-color: #26372D;
@@ -478,10 +473,13 @@ body {
     font-family: "Pixelify Sans", sans-serif;
     font-size: 14px;
     cursor: pointer;
+    z-index: 5;
+    transition: transform 0.2s, filter 0.2s;
 }
 
-.controles-camera button:hover {
+#botao-opcoes-camera:hover {
     filter: brightness(1.2);
+    transform: translateY(-2px);
 }
 
 #camera-container {
@@ -496,9 +494,9 @@ body {
     resize: both;
     overflow: hidden;
     background: black;
-    border: 2px solid #4CAF50;
+    border: 2px solid #456347;
     border-radius: 10px;
-    z-index: 9999;
+    z-index: 900;
     display: none;
 }
 
@@ -518,6 +516,140 @@ body {
     height: 100%;
     pointer-events: none;
     transform: scaleX(-1);
+}
+
+.modal-camera {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 10000;
+}
+
+.conteudo-modal-camera {
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    background-color: #26372D;
+    border: 4px solid #456347;
+    border-radius: 18px;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+    color: #F5E9D1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.conteudo-modal-camera h2 {
+    color: #E8D7B5;
+    font-size: 27px;
+}
+
+.conteudo-modal-camera p {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.status-camera {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #D98A35;
+    border-radius: 9px;
+    background-color: #3A493D;
+    color: #F5E9D1;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.status-camera.camera-ativa {
+    border-color: #8CBF75;
+    color: #C4D3BD;
+}
+
+.status-camera.camera-inativa {
+    border-color: #D98A35;
+    color: #F5E9D1;
+}
+
+.mensagem-camera {
+    color: #C4D3BD;
+    font-size: 15px !important;
+}
+
+.botoes-camera,
+.botoes-modal-camera {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.botoes-camera button,
+.botoes-modal-camera button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+#botao-ligar-camera,
+#botao-continuar-camera {
+    background-color: #D98A35;
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #A96024;
+}
+
+#botao-desligar-camera,
+#botao-fechar-camera {
+    background-color: #456347;
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #26372D;
+}
+
+.botoes-camera button:hover:not(:disabled),
+.botoes-modal-camera button:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.botoes-camera button:active:not(:disabled),
+.botoes-modal-camera button:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.botoes-camera button:disabled,
+.botoes-modal-camera button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#painel-sinal {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 950;
+    max-width: 230px;
+    padding: 12px 16px;
+    border: 2px solid #456347;
+    border-radius: 10px;
+    background-color: #26372D;
+    color: #F5E9D1;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 600px) {
@@ -635,14 +767,10 @@ body {
         width: 100%;
     }
 
-    .controles-camera {
-        bottom: 6px;
-        left: 6px;
-        gap: 5px;
-    }
-
-    .controles-camera button {
-        padding: 6px 8px;
+    #botao-opcoes-camera {
+        bottom: 8px;
+        right: 8px;
+        padding: 7px 9px;
         font-size: 11px;
     }
 
@@ -650,5 +778,36 @@ body {
         top: 10px;
         width: 200px;
         height: 145px;
+    }
+
+    .conteudo-modal-camera {
+        padding: 20px 15px;
+        gap: 13px;
+    }
+
+    .conteudo-modal-camera h2 {
+        font-size: 21px;
+    }
+
+    .conteudo-modal-camera p {
+        font-size: 14px;
+    }
+
+    .status-camera {
+        font-size: 16px;
+    }
+
+    .botoes-camera button,
+    .botoes-modal-camera button {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #painel-sinal {
+        top: 8px;
+        right: 8px;
+        max-width: 160px;
+        padding: 8px 10px;
+        font-size: 12px;
     }
 }
