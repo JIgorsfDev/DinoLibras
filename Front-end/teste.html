@@ -1,1 +1,169 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoLibras</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="teste.css">
+    <script src="teste.js" defer></script>
+</head>
+
+<body>
+    <main>
+
+        <section id="menu" class="tela">
+
+            <div class="painel-tela">
+
+                <div class="menu-container">
+
+                    <div class="titulo-menu">
+
+                        <h1 class="titulo-animado">
+                            <span>D</span><span>I</span><span>N</span>
+                            <span>O</span><span> </span>
+                            <span>L</span><span>I</span><span>B</span>
+                            <span>R</span><span>A</span><span>S</span>
+                        </h1>
+                    </div>
+
+                    <img src="assets/pad.png" id="calango-menu" alt="Calanguinho">
+
+                    <div class="caixa-dialogo">
+                        <h2>Olá, aventureiro!</h2>
+
+                        <p>Faça o sinal de COMEÇAR para iniciar sua aventura!</p>
+
+                        <span>Verifique se a câmera está autorizada para uso.</span>
+                    </div>
+
+                    <div class="botoes-menu">
+
+                        <button class="botao-jogar" onclick="iniciarJogo()">
+                            ▶ JOGAR
+                        </button>
+
+                        <button class="botao-tutorial" onclick="abrirTutorial()">
+                            COMO JOGAR?
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="tutorial" class="tela escondido">
+
+            <div class="painel-tela">
+
+                <div class="tutorial-container">
+
+                    <div class="tutorial-cabecalho">
+                        <h1>COMO JOGAR?</h1>
+
+                        <p>
+                            Aprenda os sinais em Libras para controlar
+                            nosso calanguinho durante a aventura!
+                        </p>
+                    </div>
+
+                    <div class="tutorial-cartao">
+
+                        <div class="tutorial-titulo">
+                            <span id="numero-comando">01 / 06</span>
+                            <h2 id="nome-comando">COMEÇAR</h2>
+                        </div>
+
+                        <div class="tutorial-videos">
+
+                            <div class="video-container">
+                                <div class="video-placeholder">
+                                    <span>▶</span>
+                                    <p>Vídeo da ação do calango</p>
+                                </div>
+
+                                <h3>AÇÃO NO JOGO</h3>
+                            </div>
+
+                            <div class="video-container">
+                                <div class="video-placeholder">
+                                    <span>✋</span>
+                                    <p>Vídeo do sinal em Libras</p>
+                                </div>
+
+                                <h3>SINAL EM LIBRAS</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="tutorial-descricao">
+                            <p id="descricao-comando">
+                                Faça o sinal de COMEÇAR para iniciar sua aventura!
+                            </p>
+                        </div>
+
+                        <div class="tutorial-navegacao">
+
+                            <button id="botao-anterior" onclick="anteriorTutorial()">
+                                ← ANTERIOR
+                            </button>
+
+                            <button id="botao-proximo" onclick="proximoTutorial()">
+                                PRÓXIMO →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tutorial-progresso">
+
+                        <div class="progresso-pontos">
+
+                            <button class="ponto ativo" onclick="irParaEtapa(0)" aria-label="Comando 1"></button>
+                            <button class="ponto" onclick="irParaEtapa(1)" aria-label="Comando 2"></button>
+                            <button class="ponto" onclick="irParaEtapa(2)" aria-label="Comando 3"></button>
+                            <button class="ponto" onclick="irParaEtapa(3)" aria-label="Comando 4"></button>
+                            <button class="ponto" onclick="irParaEtapa(4)" aria-label="Comando 5"></button>
+                            <button class="ponto" onclick="irParaEtapa(5)" aria-label="Comando 6"></button>
+
+                        </div>
+
+                    </div>
+
+                    <button class="botao-voltar" onclick="voltarMenu()">
+                        VOLTAR AO MENU
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="jogo" class="tela escondido">
+
+            <div id="cenario">
+
+                <img src="assets/pd.png" id="calango" alt="Calanguinho">
+
+                <div id="obstaculos"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+</body>
+</html>
+
