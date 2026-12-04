@@ -1,8 +1,3 @@
-/*
- * Pessoa 6 — Fluxo do jogo (estados, pausa, reinício) e integração com Libras
- * Funciona acoplado ao game.js sem precisar alterar o código da Pessoa 2.
- */
-
 const ESTADOS = {
     INICIO: 'INICIO',
     JOGANDO: 'JOGANDO',
@@ -46,7 +41,8 @@ class FluxoScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
         // Atalhos de teclado para controle de fluxo
-        this.input.keyboard.on('keydown-SPACE', () => {
+        // keyup evita pulo involuntário ao iniciar ou reiniciar com ESPAÇO
+        this.input.keyboard.on('keyup-SPACE', () => {
             if (estadoAtual === ESTADOS.INICIO) {
                 iniciarJogo();
             } else if (estadoAtual === ESTADOS.GAME_OVER) {
@@ -114,7 +110,7 @@ function mudarEstado(novoEstado, veioDeReinicio = false) {
             }
             cenaFluxo.mostrarOverlay(
                 'DINOLIBRAS',
-                'Pressione ESPAÇO ou faça o sinal de INICIAR'
+                'Pressione ESPAÇO ou faça o sinal de COMEÇAR'
             );
             break;
 
@@ -126,21 +122,23 @@ function mudarEstado(novoEstado, veioDeReinicio = false) {
             break;
 
         case ESTADOS.PAUSADO:
+            clearTimeout(timerLevantar);
             if (typeof abaixar === 'function') abaixar(false);
             cenaFluxo.scene.pause('default');
             cenaFluxo.mostrarOverlay(
                 'JOGO PAUSADO',
-                'Pressione P ou sinal de CONTINUAR para voltar\nPressione R ou sinal de REINICIAR para recomeçar'
+                'Pressione P ou faça o sinal de PAUSAR / COMEÇAR para voltar\nPressione R ou faça o sinal de RECOMEÇAR para reiniciar'
             );
             break;
 
         case ESTADOS.GAME_OVER:
+            clearTimeout(timerLevantar);
             if (typeof abaixar === 'function') abaixar(false);
             cenaFluxo.scene.pause('default');
             const pontuacaoFinal = typeof pontos !== 'undefined' ? Math.floor(pontos) : 0;
             cenaFluxo.mostrarOverlay(
                 'GAME OVER',
-                `Pontuação: ${pontuacaoFinal}\nPressione ESPAÇO, R ou faça o sinal de REINICIAR`
+                `Pontuação: ${pontuacaoFinal}\nPressione ESPAÇO, R ou faça o sinal de RECOMEÇAR`
             );
             break;
     }
@@ -180,6 +178,11 @@ function alternarPausa() {
 
 function reiniciarJogo() {
     if (!cenaFluxo) return;
+
+    // Limpa temporizadores, HUD e histórico de gestos da partida anterior
+    clearTimeout(timerLevantar);
+    cenaFluxo.atualizarTextoSinal('nenhum');
+    window.ReconhecimentoSinais?.reconhecedor?.reiniciar?.();
 
     // Reseta as variáveis globais criadas no game.js
     pontos = 0;
@@ -246,6 +249,8 @@ const MAPA_COMANDOS = {
 
     'REINICIAR': 'REINICIAR',
     'RESTART': 'REINICIAR',
+    'RECOMECAR': 'REINICIAR',
+    'RECOMEÇAR': 'REINICIAR',
 
     // Adicionado pela Pessoa 5: comando ACABAR (encerra a partida e mostra a pontuação)
     'ACABAR': 'ACABAR',
@@ -301,8 +306,25 @@ function processarComandoLibras(acaoBruta, confianca = 1) {
                 iniciarJogo();
             } else if (estadoAtual === ESTADOS.JOGANDO) {
                 clearTimeout(timerLevantar);
+                const estavaAbaixado = typeof estaAbaixado !== 'undefined' && estaAbaixado;
                 if (typeof abaixar === 'function') abaixar(false);
-                if (typeof pular === 'function') pular();
+
+                if (typeof pular === 'function') {
+                    if (estavaAbaixado) {
+                        const cenaJogo = cenaFluxo?.scene.get('default');
+                        if (cenaJogo) {
+                            cenaJogo.events.once('postupdate', () => {
+                                if (estadoAtual === ESTADOS.JOGANDO) pular();
+                            });
+                        } else {
+                            requestAnimationFrame(() => {
+                                if (estadoAtual === ESTADOS.JOGANDO) pular();
+                            });
+                        }
+                    } else {
+                        pular();
+                    }
+                }
             }
             break;
 
